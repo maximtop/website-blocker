@@ -97,6 +97,10 @@ Chromium with its system dependencies and requires these tests in the `check` ga
 Keep popup width independent of viewport width: Chromium sizes toolbar popups
 from their content, so `max-width: 100vw` can trap the popup at its initial width.
 
+### Store visuals
+
+See [how to regenerate the Chrome Web Store visuals](docs/store/STORE_VISUALS.md).
+
 ## Release and deployment contract
 
 `pnpm release` builds one `<browser>.zip` for each target. The Release workflow

@@ -1,0 +1,202 @@
+{
+    "ar": {
+        "blocked": "احجب المواقع التي تشتت انتباهك",
+        "timer": "احجب موقعًا. واختر المدة.",
+        "list": "ألغِ حجب موقع دون حذفه"
+    },
+    "bg": {
+        "blocked": "Блокирайте сайтовете, които ви разсейват",
+        "timer": "Блокирайте сайт. Изберете за колко време.",
+        "list": "Отблокирайте сайт, без да го изтривате"
+    },
+    "bn": {
+        "blocked": "যে সাইটগুলো মনোযোগ নষ্ট করে, সেগুলো ব্লক করুন",
+        "timer": "সাইট ব্লক করুন। সময়কাল আপনিই বেছে নিন।",
+        "list": "সাইট না মুছেই আনব্লক করুন"
+    },
+    "ca": {
+        "blocked": "Bloqueja els llocs que et distreuen",
+        "timer": "Bloqueja un lloc. Tria quant de temps.",
+        "list": "Desbloqueja un lloc sense suprimir-lo"
+    },
+    "cs": {
+        "blocked": "Zablokujte weby, které vás rozptylují",
+        "timer": "Zablokujte web. Zvolte, na jak dlouho.",
+        "list": "Odblokujte web, aniž byste ho smazali"
+    },
+    "da": {
+        "blocked": "Bloker de websteder, der distraherer dig",
+        "timer": "Bloker et websted. Vælg hvor længe.",
+        "list": "Fjern blokeringen uden at slette webstedet"
+    },
+    "de": {
+        "blocked": "Sperre Websites, die dich ablenken",
+        "timer": "Sperre eine Website. Wähle, wie lange.",
+        "list": "Gib eine Website frei, ohne sie zu löschen"
+    },
+    "el": {
+        "blocked": "Αποκλείστε ό,τι σας αποσπά την προσοχή",
+        "timer": "Αποκλείστε έναν ιστότοπο. Επιλέξτε για πόσο.",
+        "list": "Καταργήστε τον αποκλεισμό χωρίς διαγραφή"
+    },
+    "en": {
+        "blocked": "Block the sites that distract you",
+        "timer": "Block a site. Choose how long.",
+        "list": "Unblock a site without deleting it"
+    },
+    "es": {
+        "blocked": "Bloquea los sitios que te distraen",
+        "timer": "Bloquea un sitio. Elige cuánto tiempo.",
+        "list": "Desbloquea un sitio sin eliminarlo"
+    },
+    "es_419": {
+        "blocked": "Bloquea los sitios que te distraen",
+        "timer": "Bloquea un sitio. Elige por cuánto tiempo.",
+        "list": "Desbloquea un sitio sin eliminarlo"
+    },
+    "fa": {
+        "blocked": "سایت‌هایی را که حواستان را پرت می‌کنند مسدود کنید",
+        "timer": "سایت را مسدود کنید. مدتش را انتخاب کنید.",
+        "list": "مسدودیت سایت را بدون حذف آن بردارید"
+    },
+    "fi": {
+        "blocked": "Estä sinua häiritsevät sivustot",
+        "timer": "Estä sivusto. Valitse, kuinka pitkäksi aikaa.",
+        "list": "Salli sivusto poistamatta sitä listalta"
+    },
+    "fil": {
+        "blocked": "I-block ang mga site na nakakaabala sa iyo",
+        "timer": "Mag-block ng site. Piliin kung gaano katagal.",
+        "list": "I-unblock ang site nang hindi ito tinatanggal"
+    },
+    "fr": {
+        "blocked": "Bloquez les sites qui vous distraient",
+        "timer": "Bloquez un site. Choisissez la durée.",
+        "list": "Débloquez un site sans le supprimer"
+    },
+    "he": {
+        "blocked": "לחסום את האתרים שמסיחים את הדעת",
+        "timer": "לחסום אתר. לבחור לכמה זמן.",
+        "list": "לבטל חסימה של אתר בלי למחוק אותו"
+    },
+    "hi": {
+        "blocked": "ध्यान भटकाने वाली साइटें ब्लॉक करें",
+        "timer": "साइट ब्लॉक करें। अवधि आप चुनें।",
+        "list": "साइट को हटाए बिना अनब्लॉक करें"
+    },
+    "hr": {
+        "blocked": "Blokirajte web-mjesta koja vam odvlače pažnju",
+        "timer": "Blokirajte web-mjesto. Odaberite koliko dugo.",
+        "list": "Deblokirajte web-mjesto bez brisanja"
+    },
+    "hu": {
+        "blocked": "Tiltsd le a figyelmedet elterelő oldalakat",
+        "timer": "Tilts le egy oldalt. Te döntöd el, meddig.",
+        "list": "Oldd fel a tiltást az oldal törlése nélkül"
+    },
+    "id": {
+        "blocked": "Blokir situs yang mengganggu fokus Anda",
+        "timer": "Blokir situs. Tentukan berapa lama.",
+        "list": "Buka blokir situs tanpa menghapusnya"
+    },
+    "it": {
+        "blocked": "Blocca i siti che ti distraggono",
+        "timer": "Blocca un sito. Scegli per quanto.",
+        "list": "Sblocca un sito senza eliminarlo"
+    },
+    "ja": {
+        "blocked": "気が散るサイトをブロック",
+        "timer": "サイトをブロック。期間は自由に。",
+        "list": "サイトを削除せずにブロック解除"
+    },
+    "ko": {
+        "blocked": "집중을 방해하는 사이트 차단",
+        "timer": "사이트 차단. 기간은 직접 선택.",
+        "list": "삭제하지 않고 사이트 차단 해제"
+    },
+    "ms": {
+        "blocked": "Sekat tapak yang mengganggu tumpuan anda",
+        "timer": "Sekat tapak. Pilih tempohnya.",
+        "list": "Nyahsekat tapak tanpa memadamkannya"
+    },
+    "nb": {
+        "blocked": "Blokker nettsteder som distraherer deg",
+        "timer": "Blokker et nettsted. Velg hvor lenge.",
+        "list": "Opphev blokkeringen uten å slette nettstedet"
+    },
+    "nl": {
+        "blocked": "Blokkeer sites die je afleiden",
+        "timer": "Blokkeer een site. Kies hoe lang.",
+        "list": "Deblokkeer een site zonder deze te verwijderen"
+    },
+    "pl": {
+        "blocked": "Zablokuj strony, które cię rozpraszają",
+        "timer": "Zablokuj stronę. Wybierz, na jak długo.",
+        "list": "Odblokuj stronę bez usuwania jej"
+    },
+    "pt_BR": {
+        "blocked": "Bloqueie os sites que distraem você",
+        "timer": "Bloqueie um site. Escolha por quanto tempo.",
+        "list": "Desbloqueie um site sem excluí-lo"
+    },
+    "pt_PT": {
+        "blocked": "Bloqueie os sites que causam distração",
+        "timer": "Bloqueie um site. Escolha durante quanto tempo.",
+        "list": "Desbloqueie um site sem o eliminar"
+    },
+    "ro": {
+        "blocked": "Blochează site-urile care îți distrag atenția",
+        "timer": "Blochează un site. Alege cât timp.",
+        "list": "Deblochează un site fără să îl ștergi"
+    },
+    "ru": {
+        "blocked": "Заблокируйте сайты, которые вас отвлекают",
+        "timer": "Заблокируйте сайт. Выберите срок.",
+        "list": "Разблокируйте сайт, не удаляя его"
+    },
+    "sk": {
+        "blocked": "Zablokujte weby, ktoré vás rozptyľujú",
+        "timer": "Zablokujte web. Vyberte, na ako dlho.",
+        "list": "Odblokujte web bez toho, aby ste ho odstránili"
+    },
+    "sr": {
+        "blocked": "Блокирајте сајтове који вам одвлаче пажњу",
+        "timer": "Блокирајте сајт. Изаберите колико дуго.",
+        "list": "Деблокирајте сајт, а да га не избришете"
+    },
+    "sv": {
+        "blocked": "Blockera webbplatser som distraherar dig",
+        "timer": "Blockera en webbplats. Välj hur länge.",
+        "list": "Avblockera en webbplats utan att ta bort den"
+    },
+    "th": {
+        "blocked": "บล็อกเว็บไซต์ที่ทำให้คุณเสียสมาธิ",
+        "timer": "บล็อกเว็บไซต์ เลือกระยะเวลาได้",
+        "list": "เลิกบล็อกเว็บไซต์ได้โดยไม่ต้องลบ"
+    },
+    "tr": {
+        "blocked": "Dikkatinizi dağıtan siteleri engelleyin",
+        "timer": "Bir siteyi engelleyin. Süreyi siz seçin.",
+        "list": "Siteyi silmeden engelini kaldırın"
+    },
+    "uk": {
+        "blocked": "Заблокуйте сайти, які вас відволікають",
+        "timer": "Заблокуйте сайт. Оберіть термін.",
+        "list": "Розблокуйте сайт, не видаляючи його"
+    },
+    "vi": {
+        "blocked": "Chặn các trang web khiến bạn mất tập trung",
+        "timer": "Chặn trang web. Tự chọn thời gian.",
+        "list": "Bỏ chặn trang web mà không cần xóa"
+    },
+    "zh_CN": {
+        "blocked": "屏蔽让你分心的网站",
+        "timer": "屏蔽网站，时长由你定。",
+        "list": "解除屏蔽，无需删除网站"
+    },
+    "zh_TW": {
+        "blocked": "封鎖讓你分心的網站",
+        "timer": "封鎖網站，時間由你決定。",
+        "list": "解除封鎖，不必刪除網站"
+    }
+}
