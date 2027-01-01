@@ -25,17 +25,17 @@
         "list": "Odblokujte web, aniž byste ho smazali"
     },
     "da": {
-        "blocked": "Bloker de websteder, der distraherer dig",
-        "timer": "Bloker et websted. Vælg hvor længe.",
-        "list": "Fjern blokeringen uden at slette webstedet"
+        "blocked": "Bloker de hjemmesider, der distraherer dig",
+        "timer": "Bloker en hjemmeside. Vælg, hvor længe.",
+        "list": "Fjern blokeringen uden at slette hjemmesiden"
     },
     "de": {
-        "blocked": "Sperre Websites, die dich ablenken",
-        "timer": "Sperre eine Website. Wähle, wie lange.",
-        "list": "Gib eine Website frei, ohne sie zu löschen"
+        "blocked": "Blockieren Sie ablenkende Websites",
+        "timer": "Blockieren Sie eine Website. Wählen Sie, wie lange.",
+        "list": "Geben Sie eine Website frei, ohne sie zu löschen"
     },
     "el": {
-        "blocked": "Αποκλείστε ό,τι σας αποσπά την προσοχή",
+        "blocked": "Αποκλείστε ιστοτόπους που σας αποσπούν την προσοχή",
         "timer": "Αποκλείστε έναν ιστότοπο. Επιλέξτε για πόσο.",
         "list": "Καταργήστε τον αποκλεισμό χωρίς διαγραφή"
     },
@@ -75,9 +75,9 @@
         "list": "Débloquez un site sans le supprimer"
     },
     "he": {
-        "blocked": "לחסום את האתרים שמסיחים את הדעת",
-        "timer": "לחסום אתר. לבחור לכמה זמן.",
-        "list": "לבטל חסימה של אתר בלי למחוק אותו"
+        "blocked": "חסמו אתרים שמסיחים את הדעת",
+        "timer": "חסמו אתר. בחרו לכמה זמן.",
+        "list": "בטלו חסימה של אתר בלי למחוק אותו"
     },
     "hi": {
         "blocked": "ध्यान भटकाने वाली साइटें ब्लॉक करें",
@@ -85,14 +85,14 @@
         "list": "साइट को हटाए बिना अनब्लॉक करें"
     },
     "hr": {
-        "blocked": "Blokirajte web-mjesta koja vam odvlače pažnju",
-        "timer": "Blokirajte web-mjesto. Odaberite koliko dugo.",
-        "list": "Deblokirajte web-mjesto bez brisanja"
+        "blocked": "Blokirajte web-stranice koje vam odvlače pažnju",
+        "timer": "Blokirajte web-stranicu. Odaberite koliko dugo.",
+        "list": "Deblokirajte web-stranicu bez brisanja"
     },
     "hu": {
-        "blocked": "Tiltsd le a figyelmedet elterelő oldalakat",
-        "timer": "Tilts le egy oldalt. Te döntöd el, meddig.",
-        "list": "Oldd fel a tiltást az oldal törlése nélkül"
+        "blocked": "Blokkolja a figyelmét elterelő webhelyeket",
+        "timer": "Blokkoljon egy webhelyet. Ön dönti el, meddig.",
+        "list": "Oldja fel a blokkolást a webhely törlése nélkül"
     },
     "id": {
         "blocked": "Blokir situs yang mengganggu fokus Anda",
@@ -115,9 +115,9 @@
         "list": "삭제하지 않고 사이트 차단 해제"
     },
     "ms": {
-        "blocked": "Sekat tapak yang mengganggu tumpuan anda",
-        "timer": "Sekat tapak. Pilih tempohnya.",
-        "list": "Nyahsekat tapak tanpa memadamkannya"
+        "blocked": "Sekat laman web yang mengganggu tumpuan anda",
+        "timer": "Sekat laman web. Pilih tempohnya.",
+        "list": "Nyahsekat laman web tanpa memadamkannya"
     },
     "nb": {
         "blocked": "Blokker nettsteder som distraherer deg",

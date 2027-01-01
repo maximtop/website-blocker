@@ -12,22 +12,82 @@ const COLORS = {
 };
 const FONT = 'Helvetica, Arial, sans-serif';
 
-const BAND = 148;
-const BAR = 60;
-const VIEW = 800 - BAND - BAR;
-
 /**
- * Caption size limits and the width left of it next to the sign, in CSS pixels.
+ * Width and height of an image in pixels.
  */
-export const CAPTION = { maxSize: 60, minSize: 36, maxWidth: 1056 } as const;
+export interface Size {
+    /**
+     * Horizontal size.
+     */
+    width: number;
+
+    /**
+     * Vertical size.
+     */
+    height: number;
+}
 
 /**
- * Viewport of each UI capture in slide pixels, and the zoom applied to the extension page.
+ * Sizes that the store requires.
+ */
+export const SIZES = {
+    slide: { width: 1280, height: 800 },
+    tile: { width: 440, height: 280 },
+    marquee: { width: 1400, height: 560 },
+} as const satisfies Record<string, Size>;
+
+/**
+ * Width of the preview sheet in pixels.
+ */
+export const SHEET_WIDTH = 2240;
+
+const BAND = {
+    height: 148,
+    padding: 64,
+    gap: 28,
+    sign: 68,
+};
+const BAR = 60;
+
+/**
+ * Caption size limits and the width left for it next to the sign, in CSS pixels.
+ */
+export const CAPTION = {
+    maxSize: 60,
+    minSize: 36,
+    maxWidth: SIZES.slide.width - 2 * BAND.padding - BAND.gap - BAND.sign,
+} as const;
+
+/**
+ * Part of a slide that shows the captured extension page.
+ */
+export const VIEW_SIZE: Size = { width: SIZES.slide.width, height: SIZES.slide.height - BAND.height - BAR };
+
+/**
+ * File name of each slide and the zoom applied to its extension page, in the upload order of the
+ * Developer Dashboard. The timer zoom keeps the page at least 992px wide, where Bootstrap widens the
+ * form enough for the longest duration label.
  */
 export const VIEWS = {
-    blocked: { width: 1280, height: VIEW, zoom: 1.8 },
-    timer: { width: 1280, height: VIEW, zoom: 1.5 },
-    list: { width: 1280, height: VIEW, zoom: 1.5 },
+    blocked: { file: '1-blocked-page.png', zoom: 1.8 },
+    timer: { file: '2-timed-blocking.png', zoom: 1.28 },
+    list: { file: '3-site-list.png', zoom: 1.5 },
+} as const;
+
+/**
+ * Name of a captured extension page.
+ */
+export type View = keyof typeof VIEWS;
+
+/**
+ * Escapes a text for HTML content.
+ *
+ * @param text - Plain text.
+ *
+ * @returns Markup that renders the same text.
+ */
+const escapeHtml = (text: string): string => {
+    return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 };
 
 /**
@@ -51,18 +111,17 @@ const sign = (size: number): string => {
 /**
  * Wraps a layout of a fixed size on the navy background.
  *
- * @param width - Page width in pixels.
- * @param height - Page height in pixels.
+ * @param size - Page size.
  * @param css - Rules of the layout.
  * @param body - Markup of the layout.
  * @param attributes - Attributes of the root element.
  *
  * @returns The HTML document.
  */
-const document = (width: number, height: number, css: string, body: string, attributes = ''): string => {
+const document = (size: Size, css: string, body: string, attributes = ''): string => {
     return `<!doctype html><html ${attributes}><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
-body{width:${width}px;height:${height}px;overflow:hidden;background:${COLORS.navy};font-family:${FONT};
+body{width:${size.width}px;height:${size.height}px;overflow:hidden;background:${COLORS.navy};font-family:${FONT};
     -webkit-font-smoothing:antialiased}
 ${css}</style><body>${body}</body></html>`;
 };
@@ -70,7 +129,7 @@ ${css}</style><body>${body}</body></html>`;
 /**
  * Content of one screenshot slide.
  */
-export interface Slide {
+interface Slide {
     /**
      * Benefit line in the top band.
      */
@@ -92,13 +151,18 @@ export interface Slide {
     icon: string;
 
     /**
-     * Language tag of the catalog, which selects fonts and text direction.
+     * Language tag of the catalog, which selects fonts.
      */
     language: string;
+
+    /**
+     * Text direction of the captured extension page.
+     */
+    direction: string;
 }
 
 /**
- * Lays out one 1280x800 slide: caption band, slim browser bar and the real UI up to the edges.
+ * Lays out one slide: caption band, slim browser bar and the real UI up to the edges.
  *
  * @param content - Texts and images of the slide.
  *
@@ -111,12 +175,13 @@ export const slide = (content: Slide): string => {
         shot,
         icon,
         language,
+        direction,
     } = content;
     const base = language.split('-')[0]!;
-    const direction = ['ar', 'fa', 'he'].includes(base) ? 'rtl' : 'ltr';
     const tracking = UNTRACKED_LANGUAGES.has(base) ? '0' : '-1px';
-    return document(1280, 800, `
-.band{height:${BAND}px;padding:0 64px;display:flex;align-items:center;gap:28px;color:#fff}
+    return document(SIZES.slide, `
+.band{height:${BAND.height}px;padding:0 ${BAND.padding}px;display:flex;align-items:center;gap:${BAND.gap}px;
+    color:#fff}
 .cap{font-weight:700;font-size:${CAPTION.maxSize}px;letter-spacing:${tracking};white-space:nowrap}
 .bar{height:${BAR}px;background:${COLORS.sand};display:flex;align-items:center;gap:20px;padding:0 28px}
 .dots{display:flex;gap:9px}.dots s{width:13px;height:13px;border-radius:50%;background:#C3BBAC}
@@ -125,11 +190,11 @@ export const slide = (content: Slide): string => {
 .addr img{width:20px;height:20px}
 .act{width:44px;height:44px;border-radius:10px;display:grid;place-items:center}
 .act img{width:28px;height:28px}
-.view{height:${VIEW}px;background:#fff;overflow:hidden}
-.view img{width:1280px;height:${VIEW}px;display:block}`, `
-<div class="band">${sign(68)}<div class="cap">${caption}</div></div>
+.view{height:${VIEW_SIZE.height}px;background:#fff;overflow:hidden}
+.view img{width:${VIEW_SIZE.width}px;height:${VIEW_SIZE.height}px;display:block}`, `
+<div class="band">${sign(BAND.sign)}<div class="cap">${escapeHtml(caption)}</div></div>
 <div class="bar"><div class="dots"><s></s><s></s><s></s></div>
-<div class="addr"><img src="${icon}">${name}</div>
+<div class="addr"><img src="${icon}">${escapeHtml(name)}</div>
 <div class="act"><img src="${icon}"></div></div>
 <div class="view"><img src="${shot}"></div>
 <script>
@@ -142,12 +207,12 @@ for (let size = ${CAPTION.maxSize}; size > ${CAPTION.minSize}; size -= 1) {
 };
 
 /**
- * Lays out the 440x280 small promo tile.
+ * Lays out the small promo tile.
  *
  * @returns The tile as an HTML document.
  */
 export const tile = (): string => {
-    return document(440, 280, `
+    return document(SIZES.tile, `
 body{position:relative;box-shadow:inset 0 0 0 2px ${COLORS.navy2}}
 h1{position:absolute;left:28px;top:22px;font-size:38px;letter-spacing:-.6px;color:#fff;line-height:1.1}
 .win{position:absolute;left:28px;top:80px;width:384px;height:176px;border-radius:16px;overflow:hidden;
@@ -163,7 +228,7 @@ em{display:inline-block;margin-top:12px;font:700 25px ${FONT};background:${COLOR
 };
 
 /**
- * Lays out the 1400x560 marquee. All content sits in the central 1000x400 area, which survives cropping.
+ * Lays out the marquee. All content sits in the central 1000x400 area, which survives cropping.
  *
  * @returns The marquee as an HTML document.
  */
@@ -171,7 +236,7 @@ export const marquee = (): string => {
     const rows = [['social.example', '15 min'], ['video.example', '30 min'], ['news.example', '60 min']]
         .map(([site, duration]) => `<li>${sign(60)}<span>${site}</span><em>${duration}</em></li>`)
         .join('');
-    return document(1400, 560, `
+    return document(SIZES.marquee, `
 .safe{position:absolute;left:200px;top:80px;width:1000px;height:400px;display:flex;align-items:center;
     justify-content:space-between}
 h1{font-size:92px;line-height:.98;letter-spacing:-2.5px;color:#fff}
@@ -215,7 +280,7 @@ export const sheet = (rows: SheetRow[]): string => {
     }).join('');
     return `<!doctype html><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
-body{width:2240px;padding:32px;background:#fff;color:${COLORS.navy};font-family:${FONT}}
+body{width:${SHEET_WIDTH}px;padding:32px;background:#fff;color:${COLORS.navy};font-family:${FONT}}
 main{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px}
 section{display:flex;align-items:center;gap:8px}
 h2{width:80px;font-size:20px}
