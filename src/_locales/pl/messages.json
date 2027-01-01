@@ -130,7 +130,7 @@
         }
     },
     "websiteLabel": {
-        "message": "Witryna"
+        "message": "Strona"
     },
     "blockDuration": {
         "message": "Czas blokady"
@@ -157,7 +157,7 @@
         "message": "Blokady czasowe wygasają automatycznie. Wyłączenie blokady nie zatrzymuje odliczania."
     },
     "loadingWebsites": {
-        "message": "Wczytywanie witryn..."
+        "message": "Wczytywanie stron..."
     },
     "blockedUntil": {
         "message": "Do $DEADLINE$",

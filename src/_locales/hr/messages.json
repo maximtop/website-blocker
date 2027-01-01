@@ -130,7 +130,7 @@
         }
     },
     "websiteLabel": {
-        "message": "Web-mjesto"
+        "message": "Web-stranica"
     },
     "blockDuration": {
         "message": "Trajanje blokiranja"
@@ -157,7 +157,7 @@
         "message": "Vremenski ograničene blokade istječu automatski. Isključivanje blokiranja ne zaustavlja odbrojavanje."
     },
     "loadingWebsites": {
-        "message": "Učitavanje web-mjesta..."
+        "message": "Učitavanje web-stranica..."
     },
     "blockedUntil": {
         "message": "Do $DEADLINE$",

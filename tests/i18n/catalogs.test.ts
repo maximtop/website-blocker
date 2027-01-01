@@ -2,11 +2,17 @@ import fs from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { validateCatalog, validateCatalogs } from '../../scripts/i18n/catalogs';
+import { LOCALES, validateCatalog, validateCatalogs } from '../../scripts/i18n/catalogs';
 import { DESCRIPTION_SOURCE, extractDescriptions } from '../../scripts/store/descriptions';
 import english from '../../src/_locales/en/messages.json';
 
 import type { Catalog } from '../../scripts/i18n/catalogs';
+
+const BODY = `${'x'.repeat(300)}\n\n- One\n- Two`;
+
+const storePack = (body: string, overrides: Record<string, string> = {}): string => {
+    return LOCALES.map((locale) => `## Language (${locale})\n\n${overrides[locale] ?? body}`).join('\n\n');
+};
 
 describe('shipped translation sources', () => {
     it('contains every message and placeholder in each of the 40 catalogs', () => {
@@ -39,7 +45,7 @@ describe('shipped translation sources', () => {
         },
     );
 
-    it('exports a nonempty store description for every language', () => {
+    it('exports a store description for every language', () => {
         const source = fs.readFileSync(DESCRIPTION_SOURCE, 'utf8');
         const descriptions = extractDescriptions(source);
         expect(Object.keys(descriptions)).toHaveLength(40);
@@ -51,7 +57,23 @@ describe('shipped translation sources', () => {
     });
 
     it('rejects incomplete and duplicate store description packs', () => {
-        expect(() => extractDescriptions('## English (en)\n\nDescription')).toThrow('exactly the 40');
+        expect(() => extractDescriptions('## English (en)\n\nDescription')).toThrow('source locales');
         expect(() => extractDescriptions('## English (en)\nOne\n## English (en)\nTwo')).toThrow('Duplicate');
+    });
+
+    it.each([250, 10000])('accepts store descriptions of %i characters', (length) => {
+        expect(() => extractDescriptions(storePack('x'.repeat(length)))).not.toThrow();
+    });
+
+    it.each([0, 249, 10001])('rejects a store description of %i characters', (length) => {
+        const source = storePack('x'.repeat(300), { ru: 'x'.repeat(length) });
+        expect(() => extractDescriptions(source)).toThrow('characters: ru');
+    });
+
+    it.each([
+        ['a lost bullet', BODY.replace('\n- Two', '')],
+        ['a lost paragraph', BODY.replace('\n\n', '\n')],
+    ])('rejects a translation with %s', (_, translation) => {
+        expect(() => extractDescriptions(storePack(BODY, { ru: translation }))).toThrow('ru (');
     });
 });
