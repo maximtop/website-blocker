@@ -130,7 +130,7 @@
         }
     },
     "websiteLabel": {
-        "message": "Websted"
+        "message": "Hjemmeside"
     },
     "blockDuration": {
         "message": "Blokeringsvarighed"
@@ -157,7 +157,7 @@
         "message": "Tidsbegrænsede blokeringer udløber automatisk. Deaktivering af blokeringen sætter ikke timeren på pause."
     },
     "loadingWebsites": {
-        "message": "Indlæser websteder..."
+        "message": "Indlæser hjemmesider..."
     },
     "blockedUntil": {
         "message": "Indtil $DEADLINE$",

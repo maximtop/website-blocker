@@ -89,7 +89,7 @@ export const validateCatalogs = (): void => {
     const directories = fs.readdirSync(LOCALES_PATH, { withFileTypes: true })
         .filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
     if (JSON.stringify(directories) !== JSON.stringify([...LOCALES].sort())) {
-        throw new Error('Expected exactly the 40 supported source locale directories');
+        throw new Error(`Expected exactly the ${LOCALES.length} supported source locale directories`);
     }
     LOCALES.forEach((locale) => {
         const file = path.join(LOCALES_PATH, locale, 'messages.json');
