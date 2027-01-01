@@ -29,6 +29,7 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test",
     "locales:verify-package": "ts-node scripts/i18n/verify-package.ts",
     "store:descriptions": "ts-node scripts/store/descriptions.ts",
+    "store:visuals": "tsx scripts/store/visuals/build.ts",
     "typecheck": "tsc --noEmit",
     "dev": "pnpm build",
     "package": "pnpm release",

@@ -13,8 +13,9 @@
 | `make check` | `pnpm check` | Static checks and automated tests, without store submission. |
 
 `make` defaults to `make build`. Pass at most one supported browser as an
-extra goal, for example `make build firefox`. Unknown targets fail before
-building. `lint`, `typecheck`, and `test` also have matching Make targets;
+extra goal, for example `make build firefox` or `pnpm release firefox`.
+Unknown targets fail before building. `lint`, `typecheck`, and `test` also
+have matching Make targets;
 `make validate` is a compatibility alias for `make check`.
 Store upload/publish commands and CI deployment workflows are separate:
 `release` and `package` never submit to a store or create a GitHub release.
@@ -41,21 +42,10 @@ pnpm install --frozen-lockfile
 `pnpm-workspace.yaml` records the allowed dependency build scripts. Keep it
 and `pnpm-lock.yaml` in source archives so reviewers use the same inputs.
 
-## Commands
+## Compiler and lint settings
 
-| Command | Result |
-| --- | --- |
-| `pnpm build` | Build all three browsers in `dist/dev/`. |
-| `pnpm build firefox` | Build one browser; `chrome` and `edge` also work. |
-| `pnpm start chrome` | Watch one browser. Omit the browser to watch all three. |
-| `pnpm release` | Build all three release archives in `dist/release/`. |
-| `pnpm release firefox` | Build only `dist/release/firefox.zip`. |
-| `pnpm check` | ESLint, TypeScript and Vitest. |
-
-The Makefile forwards browser arguments in the same way, for example
-`make release firefox`. TypeScript checks use ES modules and strict mode; the
-`ts-node` override keeps the Webpack build runner in CommonJS. Deployment
-helpers execute with `tsx`.
+TypeScript checks use ES modules and strict mode; the `ts-node` override keeps
+the Webpack build runner in CommonJS. Deployment helpers execute with `tsx`.
 
 Lint and compiler rules live in `eslint.config.mjs` and `tsconfig.base.json`.
 Ignores, globals and extra rules that only this repository needs go to
@@ -96,6 +86,10 @@ profile, including a narrow initial viewport and the settings button. CI install
 Chromium with its system dependencies and requires these tests in the `check` gate.
 Keep popup width independent of viewport width: Chromium sizes toolbar popups
 from their content, so `max-width: 100vw` can trap the popup at its initial width.
+
+### Store visuals
+
+See [how to regenerate the Chrome Web Store visuals](docs/store/STORE_VISUALS.md).
 
 ## Release and deployment contract
 

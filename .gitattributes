@@ -1,0 +1,2 @@
+# Store images are not build inputs, so the release source archive leaves them out.
+docs/store/assets export-ignore
